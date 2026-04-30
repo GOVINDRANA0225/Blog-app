@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Blogs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <h1>Blog App</h1>
+    <% if (user) { %>
+      <p>Logged in as: <strong><%= user.email %></strong></p>
+      <a href="/blogs/new">Create New Blog</a>
+      <a href="/logout">Logout</a>
+    <% } %>
+  </nav>
+
+  <div class="container">
+    <h2>All Blogs</h2>
+    <% if (blogs.length > 0) { %>
+      <div class="blogs-list">
+        <% blogs.forEach(blog => { %>
+          <div class="blog-item">
+            <h3><%= blog.author %></h3>
+            <p><%= blog.blogContent %></p>
+            <small>Created: <%= new Date(blog.createdAt).toLocaleDateString() %></small>
+            <% if (user && user.email === blog.author) { %>
+              <div class="actions">
+                <a href="/blogs/<%= blog._id %>/edit">Edit</a>
+                <form method="POST" action="/blogs/<%= blog._id %>?_method=DELETE" style="display:inline;">
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p>No blogs yet. <a href="/blogs/new">Create one</a></p>
+    <% } %>
+  </div>
+</body>
+</html>

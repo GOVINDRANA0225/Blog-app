@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Blog</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <h1>Blog App</h1>
+    <% if (user) { %>
+      <p>Logged in as: <strong><%= user.email %></strong></p>
+      <a href="/blogs">All Blogs</a>
+      <a href="/logout">Logout</a>
+    <% } %>
+  </nav>
+
+  <div class="container">
+    <h2>Edit Blog</h2>
+    <form method="POST" action="/blogs/<%= blog._id %>?_method=PUT">
+      <textarea name="blogContent" placeholder="Write your blog content here..." rows="10" required><%= blog.blogContent %></textarea>
+      <button type="submit">Update</button>
+      <a href="/blogs">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>
